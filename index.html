@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador PMV - Registro de Venta (Vendedor)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <style>
+        .container {
+            max-width: 900px;
+        }
+        .form-group-metadato {
+            border-left: 3px solid #0d6efd;
+            padding-left: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container mt-5 mb-5">
+        <h1 class="text-center mb-4 text-primary">👟 Registro de Salida (PMV Vendedor)</h1>
+        <p class="text-center text-muted">El vendedor completa el SKU de Inventario y agrega los Metadatos de Producción.</p>
+        <hr>
+
+        <form>
+            <h3 class="mb-3 text-success">1. Definición del Artículo Vendido (SKU y Talla)</h3>
+            <div class="row g-3 mb-4 p-3 border rounded shadow-sm">
+                
+                <div class="col-md-6">
+                    <label for="modeloBase" class="form-label fw-bold">Modelo Base <span class="text-danger">*</span></label>
+                    <select id="modeloBase" class="form-select" required>
+                        <option value="">Seleccione el Modelo...</option>
+                        <optgroup label="Derby">
+                            <option value="DRY02|355">DRY 02 - DERBY (355 Bs)</option>
+                            <option value="DRY03|365">DRY 03 - DERBY (365 Bs)</option>
+                            <option value="DRY04|365">DRY 04 - DERBY (365 Bs)</option>
+                            <option value="DRYR01|355">DRY R 01 - DERBY R (355 Bs)</option>
+                            <option value="DRYR02|355">DRY R 02 - DERBY R (355 Bs)</option>
+                            <option value="DRYR03|365">DRY R 03 - DERBY R (365 Bs)</option>
+                        </optgroup>
+                        <optgroup label="Otros">
+                            <option value="OXD01|365">OXD 01 - OXFORD (365 Bs)</option>
+                            <option value="MK01|365">MK 01 - MONK STRAP (365 Bs)</option>
+                            <option value="MK02|365">MK 02 - MONK STRAP (365 Bs)</option>
+                            <option value="MC01|355">MC 01 - MOCASIN (355 Bs)</option>
+                            <option value="MC02|355">MC 02 - MOCASIN (355 Bs)</option>
+                            <option value="MC03|365">MC 03 - MOCASIN (365 Bs)</option>
+                        </optgroup>
+                    </select>
+                </div>
+                
+                <div class="col-md-6">
+                    <label for="colorCuero" class="form-label fw-bold">Color del Cuero <span class="text-danger">*</span></label>
+                    <select id="colorCuero" class="form-select" required>
+                        <option value="">Seleccione el Color...</option>
+                        <option value="CAM">Camel</option>
+                        <option value="NGM">Negro Mate</option>
+                        <option value="NGN">Negro Normal</option>
+                        <option option value="CAN">Café Canela</option>
+                        <option value="COS">Café Oscuro</option>
+                        <option value="CCL">Café Claro</option>
+                        <option value="VIN">Vino</option>
+                        <option value="AZU">Azul</option>
+                        <option value="RCL">Ratón Claro</option>
+                        <option value="ROS">Ratón Oscuro</option>
+                        <option value="BJE">Beige</option>
+                        <option value="HBL">Hueso Blanco</option>
+                        <option value="VGE">Verde (Genérico)</option>
+                        <option value="RGE">Rojo (Genérico)</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="talla" class="form-label fw-bold">Talla <span class="text-danger">*</span></label>
+                    <select id="talla" class="form-select" required>
+                        <option value="">Seleccione la Talla...</option>
+                        <optgroup label="Varón (38-44)">
+                            <option value="38">38</option><option value="39">39</option><option value="40">40</option>
+                            <option value="41">41</option><option value="42">42</option><option value="43">43</option>
+                            <option value="44">44</option>
+                        </optgroup>
+                        <option value="45" class="bg-warning">45 (Especial)</option>
+                        <optgroup label="Mujer (34-39)">
+                            <option value="34">34</option><option value="35">35</option><option value="36">36</option>
+                            <option value="37">37</option><option value="38">38</option><option value="39">39</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                 <div class="col-md-6">
+                    <label for="precioVenta" class="form-label fw-bold">Precio Venta (Bs.)</label>
+                    <input type="number" id="precioVenta" class="form-control" value="0.00" step="0.01" readonly required>
+                    <div class="form-text text-success">Precio extraído del SKU. Solo se edita en caja.</div>
+                </div>
+            </div>
+
+            <h3 class="mb-3 text-info">2. Metadatos de Producción (Opcional)</h3>
+            <div class="row g-3 mb-4 p-3 rounded form-group-metadato">
+
+                <div class="col-md-6">
+                    <label for="grosorCuero" class="form-label">Grosor del Cuero</label>
+                    <select id="grosorCuero" class="form-select">
+                        <option value="">N/A</option>
+                        <option value="DELGADO">Delgado</option>
+                        <option value="NORMAL">Normal</option>
+                        <option value="EXTRA">Extra</option>
+                    </select>
+                </div>
+                
+                <div class="col-md-6">
+                    <label for="tratamientoCuero" class="form-label">Tratamiento/Acabado del Cuero</label>
+                    <select id="tratamientoCuero" class="form-select">
+                        <option value="">N/A</option>
+                        <option value="PDA">Prada</option>
+                        <option value="CER">Cerato</option>
+                        <option value="NAP">Napon</option>
+                        <option value="FLG">Flother Graso</option>
+                        <option value="FLL">Flother Liso</option>
+                        <option value="MIL">Millennium</option>
+                        <option value="HAB">Habano</option>
+                        <option value="NOB">Nobuk</option>
+                        <option value="CHA">Charol</option>
+                        <option value="GRB">Grabado</option>
+                        <option value="ZAP">Zapatines</option>
+                        <option value="RAT">Ratón</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="tipoPlanta" class="form-label">Tipo de Planta (Suela)</label>
+                    <select id="tipoPlanta" class="form-select">
+                        <option value="">N/A</option>
+                        <option value="OXD">Oxford</option>
+                        <option value="SEL">Suela</option>
+                        <option value="CBL">Caleb</option>
+                        <option value="BRN">Bruno</option>
+                        <option value="ARM">Armani</option>
+                        <option value="LAC">Lacoste</option>
+                        <option value="LOF">Lofter</option>
+                        <option value="CAR">Carolina</option>
+                        <option value="OTR">Otra (Especifique)</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="tipoHorma" class="form-label">Tipo de Horma</label>
+                    <select id="tipoHorma" class="form-select">
+                        <option value="">N/A</option>
+                        <option value="EST">Estándar</option>
+                        <option value="ANC">Ancha</option>
+                        <option value="ESTR">Estrecha</option>
+                        <option value="REC">Recta</option>
+                        <option value="OTR">Otra (Especifique)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-12">
+                    <div class="alert alert-warning text-break" role="alert">
+                        <strong>SKU FINAL DE INVENTARIO:</strong> <span id="skuFinal">---</span>
+                    </div>
+                </div>
+                <div class="col-12 text-center">
+                    <button type="submit" class="btn btn-primary btn-lg">Registrar Salida y Restar Stock</button>
+                    <button type="reset" class="btn btn-secondary btn-lg">Limpiar</button>
+                </div>
+            </div>
+
+        </form>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const modeloBase = document.getElementById('modeloBase');
+            const colorCuero = document.getElementById('colorCuero');
+            const talla = document.getElementById('talla');
+            const precioVenta = document.getElementById('precioVenta');
+            const skuFinal = document.getElementById('skuFinal');
+            
+            // Función para actualizar el SKU y el Precio
+            function updateSKU() {
+                // 1. Obtener Modelo y Precio
+                const modeloValue = modeloBase.value;
+                let codBase = '';
+                let precio = '0.00';
+                
+                if (modeloValue) {
+                    [codBase, precio] = modeloValue.split('|');
+                    precioVenta.value = parseFloat(precio).toFixed(2);
+                } else {
+                    precioVenta.value = '0.00';
+                }
+
+                // 2. Obtener Atributos de Inventario
+                const codColor = colorCuero.value;
+                const codTalla = talla.value;
+
+                // 3. Construir el SKU Final de Inventario (Modelo + Color + Talla)
+                if (codBase && codColor && codTalla) {
+                    const sku = `${codBase.replace(' ', '')}-${codColor}-${codTalla}`;
+                    skuFinal.textContent = sku;
+                } else {
+                    skuFinal.textContent = '--- (Complete todos los campos del SKU)';
+                }
+            }
+
+            // Escuchar cambios en los campos que definen el SKU
+            modeloBase.addEventListener('change', updateSKU);
+            colorCuero.addEventListener('change', updateSKU);
+            talla.addEventListener('change', updateSKU);
+
+            // Inicializar el SKU al cargar la página
+            updateSKU();
+
+            // Simulación de envío del formulario
+            document.querySelector('form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Capturar todos los datos para la simulación del INSERT SQL
+                const metadatoPlanta = document.getElementById('tipoPlanta').value;
+                const metadatoCuero = document.getElementById('tratamientoCuero').value;
+
+                const sku = skuFinal.textContent;
+                const precio = precioVenta.value;
+                
+                if (sku.includes('---')) {
+                    alert('ERROR: Debe completar todos los campos del SKU antes de registrar la venta.');
+                    return;
+                }
+
+                const datosTransaccion = {
+                    SKU_FINAL: sku,
+                    PRECIO_REGISTRADO: precio,
+                    METADATO_PLANTA: metadatoPlanta || 'NULL',
+                    METADATO_CUERO: metadatoCuero || 'NULL',
+                    // Otros metadatos:
+                    GROSOR_CUERO: document.getElementById('grosorCuero').value || 'NULL',
+                    HORMA: document.getElementById('tipoHorma').value || 'NULL'
+                };
+
+                console.log('TRANSACCIÓN SIMULADA LISTA PARA SQL:');
+                console.table(datosTransaccion);
+                
+                alert(`Venta registrada exitosamente para SKU: ${sku}\nPrecio: ${precio} Bs.\n\nSimulación de INSERT en REGISTRO_SALIDAS completa.`)
+                
+                // Aquí iría la llamada AJAX para ejecutar el INSERT en PostgreSQL
+                // y el UPDATE para restar stock.
+            });
+        });
+    </script>
+
+</body>
+</html>
